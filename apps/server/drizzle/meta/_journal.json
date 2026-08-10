@@ -1,0 +1,153 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1784000000000,
+      "tag": "0000_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1784005200000,
+      "tag": "0001_domain_contracts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1784010000000,
+      "tag": "0002_cleanup_debt_handles",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1784014200000,
+      "tag": "0003_intake_diagnostic",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1784017600000,
+      "tag": "0004_source_route_supersession",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1784023200000,
+      "tag": "0005_instructional_spine",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1784026800000,
+      "tag": "0006_instruction_assistance_provenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1784030400000,
+      "tag": "0007_provider_input_handles",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1784044800000,
+      "tag": "0008_assessment_remediation",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1784048400000,
+      "tag": "0009_assessment_item_pool",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1784052000000,
+      "tag": "0010_delayed_review_recovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1784055600000,
+      "tag": "0011_restartable_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1784059200000,
+      "tag": "0012_flow_presentation_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1784062800000,
+      "tag": "0013_flow_layout_and_renditions",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1784066400000,
+      "tag": "0014_runtime_data_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1784145600000,
+      "tag": "0015_durable_provider_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1784152800000,
+      "tag": "0016_flow_workflow_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1784239200000,
+      "tag": "0017_learning_artifacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1784325600000,
+      "tag": "0018_contextual_coaching",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1784412000000,
+      "tag": "0019_grounded_resources",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1784498400000,
+      "tag": "0020_atlas_overview",
+      "breakpoints": true
+    }
+  ]
+}

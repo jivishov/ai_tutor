@@ -1,16 +1,23 @@
 {
-  "name": "@atlas/pages-web",
+  "name": "@atlas/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
-    "build": "tsc -p tsconfig.json --noEmit && vite build"
+    "build": "tsc -p tsconfig.json --noEmit && vite build && node scripts/assert-core-bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
+    "@atlas/contracts": "workspace:*",
+    "@atlas/interactive-runtime": "workspace:*",
+    "@atlas/model-catalog": "workspace:*",
     "@fontsource/dm-sans": "^5.0.0",
     "@fontsource/newsreader": "^5.0.0",
+    "@xyflow/react": "^12.11.2",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "zod": "^4.0.0"
   }
 }

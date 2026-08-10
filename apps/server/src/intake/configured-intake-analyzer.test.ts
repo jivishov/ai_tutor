@@ -1,0 +1,40 @@
+import { randomUUID } from "node:crypto";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { migrate } from "drizzle-orm/better-sqlite3/migrator";
+import { describe, expect, it } from "vitest";
+import { defaultModelConfiguration } from "@atlas/model-catalog";
+import { createDatabase } from "../db.js";
+import { DeterministicIdGenerator, FakeClock, FakeOpenAIGateway } from "../infrastructure/fakes.js";
+import { credentialFingerprint } from "../attachments/cleanup-service.js";
+import { ProcessModelConfigurationStore } from "../provider/model-configuration-store.js";
+import { ProviderGatewayError } from "../provider/provider-errors.js";
+import { ProviderOperationCoordinator } from "../provider/operation-coordinator.js";
+import { ProcessKeyVault } from "../security/key-vault.js";
+import { ProConfirmationService } from "../security/pro-confirmation.js";
+import { ConfiguredIntakeAnalyzer } from "./configured-intake-analyzer.js";
+
+describe("configured intake credential binding", () => {
+  it("refuses dispatch when the current key no longer matches the queued fingerprint", async () => {
+    const configuration = new ProcessModelConfigurationStore();
+    configuration.set({ provider: "openai", ...defaultModelConfiguration });
+    const vault = new ProcessKeyVault(undefined);
+    const originalKey = "sk-original-cycle-eight-key-abcdefghijklmnopqrstuvwxyz";
+    vault.set(originalKey);
+    const { sqlite, db } = createDatabase();
+    migrate(db, { migrationsFolder: resolve(dirname(fileURLToPath(import.meta.url)), "../../drizzle") });
+    const ids = new DeterministicIdGenerator();
+    const clock = new FakeClock();
+    const live = new FakeOpenAIGateway();
+    const coordinator = new ProviderOperationCoordinator(sqlite, ids, clock, live, live, new ProConfirmationService(clock, ids), () => vault.get());
+    const analyzer = new ConfiguredIntakeAnalyzer(configuration, coordinator, vault);
+    const snapshot = analyzer.snapshot();
+    expect(snapshot.credentialFingerprint).toBe(credentialFingerprint(originalKey));
+    vault.set("sk-rotated-cycle-eight-key-abcdefghijklmnopqrstuvwxyz");
+    const studyId = randomUUID();
+    sqlite.prepare("INSERT INTO studies (id, version, lifecycle, episode_phase, created_at, updated_at) VALUES (?, 0, 'active', 'drafting', ?, ?)").run(studyId, clock.now().toISOString(), clock.now().toISOString());
+    await expect(analyzer.analyze({ studyId, sourceRevisionId: randomUUID(), sourceKind: "text", text: "A fresh equation", attachmentId: null, sourceAttempt: null, crop: null, operationKey: `intake:${randomUUID()}`, sourceVersion: 0 }, new AbortController().signal, snapshot)).rejects.toBeInstanceOf(ProviderGatewayError);
+    expect(live.dispatches).toEqual([]);
+    sqlite.close();
+  });
+});

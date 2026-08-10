@@ -5,15 +5,14 @@ import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
 import "@fontsource/newsreader/500.css";
 import "@fontsource/newsreader/600.css";
-import { PagesApp } from "./PagesApp.js";
+import { App } from "./App.js";
 import "./styles.css";
 
 const root = document.getElementById("root");
-
 if (!root) throw new Error("Application root is missing");
 
 createRoot(root).render(
   <StrictMode>
-    <PagesApp />
+    <App />
   </StrictMode>
 );

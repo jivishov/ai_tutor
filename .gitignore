@@ -10,4 +10,8 @@ test-results/
 .env
 .env.*
 !.env.example
-
+.hotfix-data/
+.cycle*-data/
+.direct-node-repositioning-data/
+.codex-remote-attachments/
+logs/*.log

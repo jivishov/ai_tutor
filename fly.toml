@@ -1,0 +1,37 @@
+app = "ai-tutor-atlas"
+primary_region = "ord"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  ATLAS_API_HOST = "0.0.0.0"
+  ATLAS_DATA_DIRECTORY = "/data"
+  ATLAS_PUBLIC_ORIGIN = "https://ai-tutor-atlas.fly.dev"
+  LOG_LEVEL = "info"
+
+[mounts]
+  source = "atlas_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "15s"
+    method = "GET"
+    path = "/api/health"
+    timeout = "5s"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "1024"
